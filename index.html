@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>მარისთვის — პატარა წიგნი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #150a13;
+    --bg2: #241128;
+    --panel: #1e0f1f;
+    --gold: #c9a06a;
+    --gold-soft: #e4c896;
+    --rose: #e3a3ad;
+    --cream: #f4e8da;
+    --cream-dim: #cbb9ac;
+    --deep: #3a0f24;
+    --line: rgba(201,160,106,0.28);
+    --shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(1200px 700px at 15% -10%, #34142f 0%, transparent 60%),
+      radial-gradient(1000px 800px at 110% 20%, #2a1533 0%, transparent 55%),
+      radial-gradient(900px 500px at 50% 100%, #2c1024 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, #100810 100%);
+    color: var(--cream);
+    font-family: 'Noto Sans Georgian', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  .display{ font-family:'Noto Serif Georgian', serif; }
+  .num{ font-family:'Cormorant Garamond', serif; font-style: italic; }
+
+  /* fine grain texture for a paper/letter feel */
+  #grain{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* persistent top journey ribbon */
+  #topRibbon{
+    position:fixed; top:0; left:0; right:0; height:3px; z-index:40;
+    background: rgba(228,200,150,.08);
+  }
+
+  #topRibbon .fill{
+    height:100%; width:0%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    box-shadow: 0 0 12px rgba(227,163,173,.6);
+    transition: width .6s cubic-bezier(.65,0,.35,1);
+  }
+
+  #petals{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+
+  .petal{
+    position:absolute; top:-5%;
+    width: 7px; height: 10px;
+    background: var(--rose);
+    opacity:.35;
+    border-radius: 60% 0 60% 0;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 0 4px rgba(227,163,173,0.35));
+  }
+
+  @keyframes fall{
+    0%{ transform: translateY(-10vh) translateX(0) rotate(0deg); }
+    100%{ transform: translateY(110vh) translateX(var(--drift,40px)) rotate(300deg); }
+  }
+
+  .stage{
+    position:relative; z-index:1; min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding: 32px 16px;
+  }
+
+  #cover{ text-align:center; }
+
+  .seal{
+    width:96px;height:96px;border-radius:50%;
+    margin:0 auto 28px;
+    background: radial-gradient(circle at 35% 30%, #7a1f3d, #4a1029 60%, #2c0818 100%);
+    box-shadow: 0 10px 30px rgba(122,31,61,.5), inset 0 0 0 2px rgba(228,200,150,.25), 0 0 0 0 rgba(227,163,173,.5);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition: transform .4s ease, box-shadow .4s ease;
+    animation: sealPulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes sealPulse{
+    0%,100%{
+      box-shadow: 0 10px 30px rgba(122,31,61,.5),
+      inset 0 0 0 2px rgba(228,200,150,.25),
+      0 0 0 0 rgba(227,163,173,.25);
+    }
+
+    50%{
+      box-shadow: 0 10px 34px rgba(122,31,61,.6),
+      inset 0 0 0 2px rgba(228,200,150,.35),
+      0 0 0 10px rgba(227,163,173,0);
+    }
+  }
+
+  .seal svg{ width:44px;height:44px; stroke:var(--gold-soft); }
+  .seal:hover{ transform: scale(1.06) rotate(-4deg); }
+
+  #cover h1{
+    font-size: clamp(30px,5.4vw,48px);
+    margin: 0 0 12px;
+    letter-spacing:.3px;
+    color:var(--gold-soft);
+    text-shadow: 0 2px 30px rgba(227,163,173,.15);
+  }
+
+  #cover p{
+    color:var(--cream-dim);
+    font-size:15px;
+    max-width:420px;
+    margin: 0 auto 34px;
+    line-height:1.8;
+  }
+
+  .btn-open{
+    font-family:'Noto Serif Georgian',serif;
+    font-size:16px;
+    letter-spacing:1px;
+    background:transparent;
+    color:var(--gold-soft);
+    border:1px solid var(--line);
+    padding: 14px 38px;
+    border-radius: 40px;
+    cursor:pointer;
+    transition: all .3s ease;
+    position:relative;
+  }
+
+  .btn-open::after{
+    content:'';
+    position:absolute;
+    inset:-1px;
+    border-radius:40px;
+    padding:1px;
+    background: linear-gradient(120deg, var(--gold), transparent 40%, transparent 60%, var(--rose));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity:0;
+    transition: opacity .3s ease;
+  }
+
+  .btn-open:hover{
+    background: rgba(201,160,106,.1);
+    border-color: transparent;
+    transform: translateY(-2px);
+  }
+
+  .btn-open:hover::after{ opacity:1; }
+
+  .chapter-title{
+    text-align:center;
+    animation: chapterIn 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes chapterIn{
+    0%{ opacity:0; transform: translateY(14px) scale(.97); }
+    100%{ opacity:1; transform:none; }
+  }
+
+  .chapter-title .num{
+    display:block;
+    font-size: 68px;
+    color: var(--gold);
+    opacity:.85;
+    margin-bottom: 4px;
+    text-shadow: 0 0 40px rgba(201,160,106,.35);
+  }
+
+  .chapter-title h2{
+    font-size: clamp(22px,4vw,32px);
+    margin:0;
+    color:var(--cream);
+    letter-spacing:.3px;
+  }
+
+  .chapter-title .rule{
+    width:70px;
+    height:1px;
+    margin: 18px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity:.7;
+  }
+
+  .chapter-title span.sub{
+    display:block;
+    margin-top:10px;
+    color:var(--cream-dim);
+    font-size:12.5px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+
+  #qwrap{ width:100%; max-width: 560px; }
+
+  .progress{
+    display:flex;
+    gap:6px;
+    justify-content:center;
+    margin-bottom: 26px;
+  }
+
+  .dot{
+    width:6px;height:6px;border-radius:50%;
+    background: rgba(228,200,150,.2);
+    transition: all .3s;
+  }
+
+  .dot.done{ background: var(--gold); }
+  .dot.active{ background: var(--rose); transform: scale(1.5); }
+
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 46px 34px 38px;
+    box-shadow: var(--shadow);
+    text-align:center;
+    position:relative;
+    min-height: 380px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    animation: cardIn .55s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes cardIn{
+    0%{ opacity:0; transform: translateY(10px); }
+    100%{ opacity:1; transform:none; }
+  }
+
+  .card::before, .card::after,
+  .card .corner-tl, .card .corner-br{ content:''; }
+
+  .card::before{
+    position:absolute;
+    top:10px;
+    left:10px;
+    width:16px;
+    height:16px;
+    border-top:1px solid var(--gold);
+    border-left:1px solid var(--gold);
+    opacity:.55;
+  }
+
+  .card::after{
+    position:absolute;
+    bottom:10px;
+    right:10px;
+    width:16px;
+    height:16px;
+    border-bottom:1px solid var(--gold);
+    border-right:1px solid var(--gold);
+    opacity:.55;
+  }
+
+  .icon-holder{
+    width:52px;
+    height:52px;
+    margin-bottom:20px;
+    color:var(--gold);
+    opacity:.9;
+  }
+
+  .icon-holder svg{
+    width:100%;
+    height:100%;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.3;
+  }
+
+  .qtext{
+    font-family:'Noto Serif Georgian',serif;
+    font-size: clamp(19px,3.4vw,25px);
+    line-height:1.6;
+    color:var(--cream);
+    max-width: 440px;
+    margin: 0 0 32px;
+    letter-spacing:.2px;
+  }
+
+  .yesbox{
+    position:relative;
+    width:100%;
+    height: 74px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+  }
+
+  .btn{
+    font-family:'Noto Sans Georgian',sans-serif;
+    font-weight:500;
+    font-size:14.5px;
+    letter-spacing:.3px;
+    padding: 13px 32px;
+    border-radius: 30px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition: transform .18s ease, background .2s ease, box-shadow .25s ease;
+  }
+
+  .btn-yes{
+    background: linear-gradient(135deg, var(--rose), #c98a97);
+    color: #2b0e14;
+    border:none;
+    box-shadow: 0 8px 20px rgba(227,163,173,.22);
+  }
+
+  .btn-yes:hover{
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 26px rgba(227,163,173,.32);
+  }
+
+  .btn-yes:active{ transform: translateY(0) scale(.98); }
+
+  .btn-no{
+    background: transparent;
+    color: var(--cream-dim);
+    border:1px solid var(--line);
+  }
+
+  .btn-no:hover{
+    border-color: var(--gold);
+    color: var(--cream);
+    background: rgba(201,160,106,.06);
+  }
+
+  .btn-no:active{ transform: scale(.97); }
+  .btn-no.dodging{ position:absolute; }
+  .btn-yes.dodging{ position:absolute; }
+
+  .choice-btn{
+    font-family:'Noto Sans Georgian',sans-serif;
+    font-size:14.5px;
+    text-align:left;
+    background: rgba(255,255,255,.025);
+    border:1px solid var(--line);
+    color: var(--cream);
+    padding: 14px 18px;
+    border-radius: 10px;
+    cursor:pointer;
+    transition: all .2s ease;
+    position:relative;
+  }
+
+  .choice-btn:hover{
+    background: rgba(201,160,106,.1);
+    border-color: var(--gold);
+    transform: translateX(4px);
+    box-shadow: -2px 0 0 var(--gold) inset;
+  }
+
+  .choice-btn .key{
+    color: var(--gold);
+    margin-right:10px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:17px;
+  }
+
+  .choice-btn.dodge{ position:absolute; }
+
+  .choice-editable{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    text-align:left;
+    cursor:default;
+  }
+
+  .choice-editable input{
+    flex:1;
+    background:transparent;
+    border:none;
+    border-bottom:1px dashed var(--line);
+    color: var(--cream);
+    font-family:'Noto Sans Georgian',sans-serif;
+    font-size:14.5px;
+    padding:2px 4px;
+  }
+
+  .choice-editable input:focus{
+    outline:none;
+    border-color: var(--gold);
+  }
+
+  .choice-editable .sent{
+    font-size:11px;
+    color: var(--gold);
+    opacity:0;
+    transition:opacity .3s;
+    white-space:nowrap;
+  }
+
+  .choice-editable .sent.show{ opacity:.85; }
+
+  .choicebox{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .next-btn-wrap{
+    margin-top:20px;
+    text-align:center;
+    opacity:0;
+    height:0;
+    overflow:hidden;
+    transition: opacity .35s ease;
+  }
+
+  .next-btn-wrap.show{
+    opacity:1;
+    height:auto;
+  }
+
+  .response-note{
+    margin-top: 22px;
+    font-family:'Noto Serif Georgian',serif;
+    font-style: italic;
+    color: var(--gold-soft);
+    font-size: 15px;
+    max-width: 380px;
+    opacity:0;
+    transform: translateY(6px);
+    transition: all .5s ease;
+  }
+
+  .response-note.show{
+    opacity:1;
+    transform:none;
+  }
+
+  #modal-backdrop{
+    position:fixed;
+    inset:0;
+    background: rgba(10,4,10,.7);
+    backdrop-filter: blur(4px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+
+  #modal-backdrop.show{ display:flex; }
+
+  .modal{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding: 30px 26px;
+    max-width: 380px;
+    width:100%;
+    text-align:center;
+    box-shadow: var(--shadow);
+  }
+
+  .modal p{
+    font-family:'Noto Serif Georgian',serif;
+    color:var(--cream);
+    margin: 0 0 16px;
+    font-size:16px;
+  }
+
+  .modal textarea{
+    width:100%;
+    min-height: 90px;
+    background: rgba(255,255,255,.04);
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--cream);
+    font-family:'Noto Sans Georgian',sans-serif;
+    font-size:14px;
+    padding:10px 12px;
+    resize:vertical;
+  }
+
+  .modal textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+  }
+
+  .modal-actions{
+    margin-top:16px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+
+  #finale{
+    text-align:center;
+    animation: chapterIn 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  #finale .icon-holder{
+    width:70px;
+    height:70px;
+    margin: 0 auto 22px;
+    color: var(--rose);
+    animation: sealPulse 3.2s ease-in-out infinite;
+  }
+
+  #finale h2{
+    font-family:'Noto Serif Georgian',serif;
+    font-size: clamp(24px,4.5vw,34px);
+    margin:0 0 14px;
+    color:var(--gold-soft);
+  }
+
+  #finale p{
+    color: var(--cream-dim);
+    max-width: 440px;
+    margin: 0 auto;
+    line-height:1.85;
+    font-size:15.5px;
+  }
+
+  .hidden{ display:none !important; }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal{
+      animation: none;
+      display:none;
+    }
+
+    *{
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div id="grain"></div>
+<div id="topRibbon"><div class="fill" id="ribbonFill"></div></div>
+<div id="petals"></div>
+
+<section class="stage" id="cover">
+  <div>
+    <div class="seal" id="sealBtn" title="გახსენი">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21s-8-5.2-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.8-8 11-8 11z" stroke-width="1.4"/>
+      </svg>
+    </div>
+
+    <h1 class="display">პატარა წიგნი შენთვის, მარი</h1>
+
+    <p>რამდენიმე კითხვა, სამი თავი, და ცოტა სიგიჟე — როგორც ყოველთვის. მზად ხარ?</p>
+
+    <button class="btn-open" id="startBtn">გავხსნათ</button>
+  </div>
+</section>
+
+<section class="stage hidden" id="chapterScreen">
+  <div class="chapter-title">
+    <span class="num" id="chapterNum">I</span>
+    <h2 class="display" id="chapterName">თავი პირველი</h2>
+    <div class="rule"></div>
+    <span class="sub" id="chapterSub">გულწრფელი კითხვები</span>
+  </div>
+</section>
+
+<section class="stage hidden" id="qScreen">
+  <div id="qwrap">
+    <div class="progress" id="progress"></div>
+    <div class="card" id="card"></div>
+  </div>
+</section>
+
+<section class="stage hidden" id="finale">
+  <div>
+    <div class="icon-holder">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21s-8-5.2-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.8-8 11-8 11z" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <h2 class="display">დასასრული... ან დასაწყისი?</h2>
+
+    <p>რაც არ უნდა უპასუხე, პასუხი უკვე ვიცოდი — უბრალოდ მინდოდა შენგან მეთქმევინებინა. მიყვარხარ, მარი.</p>
+  </div>
+</section>
+
+<div id="modal-backdrop">
+  <div class="modal">
+    <p id="modalPrompt">რას შეცვლიდი?</p>
+    <textarea id="modalInput" placeholder="დაწერე აქ..."></textarea>
+
+    <div class="modal-actions">
+      <button class="btn btn-yes" id="modalSend">გაგზავნა</button>
+      <button class="btn btn-no" id="modalSkip">გამოტოვება</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Formspree endpoint — every answer (yes/no, choice, and
+   free-text) gets POSTed here as {question, answer}.
+   ============================================================ */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xqpzpvld";
+
+async function sendAnswer(question, answer){
+  try{
+    await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type':'application/json',
+        'Accept':'application/json'
+      },
+      body: JSON.stringify({ question, answer })
+    });
+  }catch(err){
+    /* fails silently — check your Formspree dashboard/spam folder */
+  }
+}
+
+const ICONS = {
+  heart: `<path d="M12 21s-8-5.2-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.8-8 11-8 11z"/>`,
+  quill: `<path d="M4 20 15 9M15 9c2-4 5-5 5-5s-1 3-5 5zM4 20c1-3 2-6 4-8"/>`,
+  storm: `<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>`,
+  key: `<circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M17 6l2 2M14 9l2 2"/>`,
+  eye: `<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>`,
+  infinity: `<path d="M8.5 8.5a3.5 3.5 0 1 0 0 7c2.5 0 4-2 5.5-4.5S17.5 6.5 20 6.5a5.5 5.5 0 1 1 0 11c-2.5 0-4-2-5.5-4.5"/>`,
+  dream: `<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>`,
+  mountain: `<path d="M3 19h18L14 6l-3.5 5.5L9 9 3 19z"/>`,
+  compass: `<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-5 2 2-5z"/>`,
+  edit: `<path d="M3 21h4l11-11-4-4L3 17v4z"/>`,
+  film: `<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14M3 9h4M17 9h4M3 15h4M17 15h4"/>`,
+  mirror: `<ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M9 20h6M12 18v2"/>`,
+  paw: `<circle cx="7" cy="8" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="8" r="1.6"/><path d="M12 12c-3 0-5 2.2-5 4.5S9 20 12 20s5-1.2 5-3.5S15 12 12 12z"/>`,
+  ring: `<circle cx="12" cy="15" r="5"/><path d="M12 10 9 3h6l-3 7z"/>`,
+  coin: `<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10a2.5 2.5 0 0 1 5 0c0 3-5 2-5 5a2.5 2.5 0 0 0 5 0"/>`,
+  hand: `<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 7-6 7s-6-2-7-5l-1.5-4A1.4 1.4 0 0 1 5 10a1.4 1.4 0 0 1 2 .5L8 12"/>`,
+  night: `<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>`
+};
+
+function iconSvg(key){
+  return `<svg viewBox="0 0 24 24">${ICONS[key] || ICONS.heart}</svg>`;
+}
+
+/* ============================================================
+   QUESTIONS — exact wording as given. Edit freely any time.
+   ============================================================ */
+const chapters = [
+  {
+    title: "თავი პირველი",
+    sub: "გულწრფელი კითხვები",
+    questions: [
+      { icon:'heart', type:'yesno', text:'შენთვის ყველაზე მნიშვნელოვანი ვარ?' },
+      { icon:'edit', type:'yesno-modal', text:'რამეს შეცვლიდი ჩემში?', modalPrompt:'რას შეცვლიდი?' },
+      { icon:'storm', type:'yesno-dodge', dodge:'no', text:'ჩემი გაგიჟებები მოგწონს? ' },
+      { icon:'key', type:'yesno', text:'იცი რომ ჩემთვის ერთადერთი ხარ?' },
+      { icon:'eye', type:'yesno', text:'მოგწონს როცა ვეჭვიანობ?' },
+      { icon:'infinity', type:'yesno', text:'გჯერა, რომ ადამიანს შეუძლია ერთხელ და სამუდამოდ შეგიყვაროს?' },
+      { icon:'dream', type:'yesno', text:'გინდა, რომ შენი ოცნებები ისე დავინახო, როგორც შენ ხედავ?' }
+    ]
+  },
+  {
+    title: "თავი მეორე",
+    sub: "არჩევანის დრო",
+    questions: [
+      {
+        icon:'mountain',
+        type:'choice',
+        text:'რა გირჩევნია ყველაზე მეტად?',
+        options:[
+          {key:'A', label:'ხელის თხოვნა მთაში ლამაზ ადგილას'},
+          {key:'B', label:'ხელის თხოვნა უბრალოდ ლამაზ ადგილას'},
+          {key:'C', label:'თუ A&B პასუხი არ მოგწონს, შენ თვითონ აირჩიე:', editable:true, placeholder:'სად?'}
+        ]
+      },
+      {
+        icon:'compass',
+        type:'choice-dodge',
+        text:'რა არის შენთვის ყველაზე მნიშვნელოვანი?',
+        options:[
+          {key:'A', label:'მე', dodge:true},
+          {key:'B', label:'ME', dodge:true},
+          {key:'C', label:'ჩვენი ერთად ყოფნა', response:'მართალი ხარ, ჩვენი ერთად ყოფნა მნიშვნელოვანია — რადგან მე ისედაც ვიცი რომ მნიშვნელოვანი ვარ.'}
+        ]
+      },
+      {
+        icon:'film',
+        type:'choice',
+        text:'რა ტიპის ფილმები მოგწონს?',
+        options:[
+          {key:'A', label:'რომანტიკული'},
+          {key:'B', label:'კომედია'},
+          {key:'C', label:'საშიში'}
+        ]
+      },
+      {
+        icon:'mirror',
+        type:'choice',
+        text:'რა მოგწონს ჩემში?',
+        options:[
+          {key:'A', editable:true, placeholder:'დაწერე...'},
+          {key:'B', editable:true, placeholder:'დაწერე...'},
+          {key:'C', editable:true, placeholder:'დაწერე...'}
+        ]
+      },
+      {
+        icon:'ring',
+        type:'choice',
+        text:'რა არის მართალი? (სწორი და არასწორი პასუხი არ არსებობს — თავად ირჩევ)',
+        options:[
+          {key:'A', label:'რომ ძალიან ლამაზი ხარ?'},
+          {key:'B', label:'რომ უფრო ლამაზი ხარ'},
+          {key:'C', label:'რომ უუულამაზესი ხარ???'}
+        ]
+      },
+      {
+        icon:'edit',
+        type:'choice',
+        text:'რომელ შეცდომებს ვერ მაპატიებდი ყველაზე მეტად?',
+        options:[
+          {key:'A', editable:true, placeholder:'დაწერე...'},
+          {key:'B', editable:true, placeholder:'დაწერე...'},
+          {key:'C', editable:true, placeholder:'დაწერე...'}
+        ]
+      },
+      {
+        icon:'paw',
+        type:'choice',
+        text:'შენთვის რა უფრო პრიორიტეტულია?',
+        options:[
+          {key:'A', label:'მე'},
+          {key:'B', label:'ჩვენი მომავალი შვილი'},
+          {key:'C', label:'შენი ძაღლი'}
+        ]
+      }
+    ]
+  },
+  {
+    title: "თავი მესამე",
+    sub: "სადაც ღილაკები გარბიან",
+    questions: [
+      { icon:'infinity', type:'yesno-dodge', dodge:'no', text:'ცოლად მომყვები, ჰომ?' },
+      { icon:'heart', type:'yesno-dodge', dodge:'no', text:'როცა მომინდება მაშინ მაქვს კოცნის უფლება?' },
+      { icon:'hand', type:'yesno-dodge', dodge:'no', text:'ამტკიცებ რომ შენ ჩემი ჩემია?' },
+      { icon:'night', type:'yesno-dodge', dodge:'no', text:'გინდა, რომ ყოველდღე შენთან ვიყო?' },
+      { icon:'coin', type:'yesno-dodge', dodge:'yes', text:'ოდესმე დამშორდები ?' },
+      { icon:'ring', type:'yesno-dodge', dodge:'no', text:'იქნებ უფრო მალე გამომყვე ცოლად?' }
+    ]
+  }
+];
+
+let flatQ = [];
+
+chapters.forEach((c,ci)=>{
+  c.questions.forEach((q,qi)=>{
+    flatQ.push({
+      ...q,
+      chapterIndex:ci,
+      isFirstInChapter: qi===0
+    });
+  });
+});
+
+let current = 0;
+
+const coverEl = document.getElementById('cover');
+const chapterScreen = document.getElementById('chapterScreen');
+const qScreen = document.getElementById('qScreen');
+const finale = document.getElementById('finale');
+const cardEl = document.getElementById('card');
+const progressEl = document.getElementById('progress');
+
+function showOnly(el){
+  [coverEl, chapterScreen, qScreen, finale].forEach(s=>{
+    s.classList.add('hidden');
+  });
+
+  el.classList.remove('hidden');
+}
+
+document.getElementById('sealBtn').addEventListener('click', begin);
+document.getElementById('startBtn').addEventListener('click', begin);
+
+function begin(){
+  current = 0;
+  enterChapter(0, ()=>renderQuestion(0));
+}
+
+function enterChapter(chapterIndex, cb){
+  const c = chapters[chapterIndex];
+
+  document.getElementById('chapterNum').textContent =
+    ['I','II','III'][chapterIndex] || (chapterIndex+1);
+
+  document.getElementById('chapterName').textContent = c.title;
+  document.getElementById('chapterSub').textContent = c.sub;
+
+  showOnly(chapterScreen);
+
+  setTimeout(()=>{
+    cb();
+  }, 1600);
+}
+
+function renderProgress(){
+  const chapterIdx = flatQ[current].chapterIndex;
+  const inChapter = chapters[chapterIdx].questions;
+
+  const startIdx = flatQ.findIndex(q=>{
+    return q.chapterIndex === chapterIdx;
+  });
+
+  progressEl.innerHTML = '';
+
+  inChapter.forEach((_,i)=>{
+    const d = document.createElement('div');
+
+    d.className =
+      'dot' +
+      (startIdx+i < current ? ' done' : '') +
+      (startIdx+i === current ? ' active' : '');
+
+    progressEl.appendChild(d);
+  });
+
+  const pct = (current / flatQ.length) * 100;
+
+  document.getElementById('ribbonFill').style.width =
+    pct + '%';
+}
+
+function renderQuestion(i){
+  current = i;
+
+  const q = flatQ[i];
+
+  renderProgress();
+  showOnly(qScreen);
+
+  let html =
+    `<div class="icon-holder">${iconSvg(q.icon)}</div>`;
+
+  html +=
+    `<div class="qtext display">${q.text}</div>`;
+
+  if(q.type === 'yesno' || q.type === 'yesno-modal'){
+
+    html += `
+      <div class="yesbox">
+        <button class="btn btn-yes" id="btnYes">კი</button>
+        <button class="btn btn-no" id="btnNo">არა</button>
+      </div>
+    `;
+
+    html +=
+      `<div class="response-note" id="respNote"></div>`;
+
+  } else if(q.type === 'yesno-dodge'){
+
+    html += `
+      <div class="yesbox">
+        <button class="btn btn-yes" id="btnYes">კი</button>
+        <button class="btn btn-no" id="btnNo">არა</button>
+      </div>
+    `;
+
+  } else if(q.type === 'choice' || q.type === 'choice-dodge'){
+
+    html += `<div class="choicebox">`;
+
+    q.options.forEach((o,idx)=>{
+
+      if(o.editable){
+
+        html += `
+          <div class="choice-btn choice-editable" data-idx="${idx}">
+            <span class="key">${o.key}</span>
+
+            <input
+              type="text"
+              placeholder="${o.placeholder || 'დაწერე...'}"
+              data-idx="${idx}"
+            >
+
+            <span class="sent" data-idx="${idx}">
+              გაიგზავნა ✓
+            </span>
+          </div>
+        `;
+
+      } else {
+
+        html += `
+          <button
+            class="choice-btn ${o.dodge ? 'dodge' : ''}"
+            data-idx="${idx}"
+          >
+            <span class="key">${o.key}</span>${o.label}
+          </button>
+        `;
+      }
+    });
+
+    html += `</div>`;
+
+    html += `
+      <div class="next-btn-wrap" id="nextWrap">
+        <button class="btn btn-yes" id="nextBtn">
+          შემდეგი
+        </button>
+      </div>
+    `;
+
+    html +=
+      `<div class="response-note" id="respNote"></div>`;
+  }
+
+  cardEl.innerHTML = html;
+
+  wireCard(q);
+}
+
+function goNext(){
+
+  if(current < flatQ.length - 1){
+
+    const nextQ = flatQ[current+1];
+
+    if(nextQ.isFirstInChapter){
+
+      enterChapter(
+        nextQ.chapterIndex,
+        ()=>renderQuestion(current+1)
+      );
+
+    } else {
+
+      renderQuestion(current+1);
+    }
+
+  } else {
+
+    document.getElementById('ribbonFill').style.width =
+      '100%';
+
+    showOnly(finale);
+  }
+}
+
+function wireCard(q){
+
+  if(q.type === 'yesno'){
+
+    document.getElementById('btnYes')
+      .addEventListener('click', ()=>{
+
+        sendAnswer(q.text, 'კი');
+
+        setTimeout(goNext, 250);
+      });
+
+    document.getElementById('btnNo')
+      .addEventListener('click', ()=>{
+
+        sendAnswer(q.text, 'არა');
+
+        setTimeout(goNext, 250);
+      });
+  }
+
+  if(q.type === 'yesno-modal'){
+
+    document.getElementById('btnYes')
+      .addEventListener('click', ()=>openModal(q));
+
+    document.getElementById('btnNo')
+      .addEventListener('click', ()=>{
+
+        sendAnswer(q.text, 'არა');
+
+        setTimeout(goNext, 250);
+      });
+  }
+
+  if(q.type === 'yesno-dodge'){
+
+    const yesBtn = document.getElementById('btnYes');
+    const noBtn = document.getElementById('btnNo');
+
+    const container =
+      document.querySelector('.yesbox');
+
+    const dodgeBtn =
+      q.dodge === 'no' ? noBtn : yesBtn;
+
+    const stayBtn =
+      q.dodge === 'no' ? yesBtn : noBtn;
+
+    makeDodge(dodgeBtn, container);
+
+    stayBtn.addEventListener('click', ()=>{
+
+      sendAnswer(
+        q.text,
+        stayBtn === yesBtn ? 'კი' : 'არა'
+      );
+
+      setTimeout(goNext, 250);
+    });
+  }
+
+  if(q.type === 'choice' || q.type === 'choice-dodge'){
+
+    const box =
+      document.querySelector('.choicebox');
+
+    const nextWrap =
+      document.getElementById('nextWrap');
+
+    const nextBtn =
+      document.getElementById('nextBtn');
+
+    const editableIdxs =
+      q.options
+        .map((o,idx)=>o.editable ? idx : null)
+        .filter(v=>v!==null);
+
+    const filled = new Set();
+
+    function checkAllFilled(){
+
+      if(
+        editableIdxs.length &&
+        editableIdxs.every(idx=>filled.has(idx))
+      ){
+        nextWrap.classList.add('show');
+      }
+    }
+
+    q.options.forEach((o, idx)=>{
+
+      if(o.editable){
+
+        const input =
+          box.querySelector(
+            `input[data-idx="${idx}"]`
+          );
+
+        const sentLabel =
+          box.querySelector(
+            `.sent[data-idx="${idx}"]`
+          );
+
+        let timer = null;
+
+        input.addEventListener('input', ()=>{
+
+          clearTimeout(timer);
+
+          sentLabel.classList.remove('show');
+
+          timer = setTimeout(()=>{
+
+            const val = input.value.trim();
+
+            if(val){
+
+              sendAnswer(
+                `${q.text} (${o.key})`,
+                val
+              );
+
+              sentLabel.classList.add('show');
+
+              filled.add(idx);
+
+              checkAllFilled();
+            }
+
+          }, 700);
+        });
+
+        return;
+      }
+
+      const btn =
+        box.querySelector(
+          `.choice-btn[data-idx="${idx}"]`
+        );
+
+      if(o.dodge){
+
+        makeDodge(btn, box);
+
+      } else {
+
+        btn.addEventListener('click', ()=>{
+
+          sendAnswer(q.text, o.label);
+
+          if(o.response){
+
+            const note =
+              document.getElementById('respNote');
+
+            note.textContent = o.response;
+
+            note.classList.add('show');
+
+            box.querySelectorAll('.choice-btn')
+              .forEach(b=>{
+                b.style.pointerEvents='none';
+              });
+
+            setTimeout(goNext, 2200);
+
+          } else {
+
+            setTimeout(goNext, 220);
+          }
+        });
+      }
+    });
+
+    nextBtn.addEventListener(
+      'click',
+      ()=>setTimeout(goNext, 150)
+    );
+  }
+}
+
+function makeDodge(btn, container){
+
+  btn.classList.add('dodging');
+
+  function reposition(){
+
+    const cw = container.clientWidth;
+    const ch = container.clientHeight;
+
+    const bw = btn.offsetWidth || 90;
+    const bh = btn.offsetHeight || 44;
+
+    const x =
+      Math.max(
+        4,
+        Math.random() * (cw - bw - 4)
+      );
+
+    const y =
+      Math.max(
+        4,
+        Math.random() * (ch - bh - 4)
+      );
+
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  setTimeout(reposition, 30);
+
+  btn.addEventListener(
+    'mouseenter',
+    reposition
+  );
+
+  btn.addEventListener(
+    'touchstart',
+    (e)=>{
+      e.preventDefault();
+      reposition();
+    },
+    {passive:false}
+  );
+
+  btn.addEventListener(
+    'click',
+    (e)=>{
+      e.preventDefault();
+      reposition();
+    }
+  );
+}
+
+const backdrop =
+  document.getElementById('modal-backdrop');
+
+let modalCtx = null;
+
+function openModal(q){
+
+  modalCtx = q;
+
+  document.getElementById('modalPrompt').textContent =
+    q.modalPrompt || 'რას შეცვლიდი?';
+
+  document.getElementById('modalInput').value = '';
+
+  backdrop.classList.add('show');
+}
+
+document.getElementById('modalSkip')
+  .addEventListener('click', ()=>{
+
+    backdrop.classList.remove('show');
+
+    sendAnswer(
+      modalCtx.text,
+      'კი (გამოტოვებული)'
+    );
+
+    setTimeout(goNext, 150);
+  });
+
+document.getElementById('modalSend')
+  .addEventListener('click', ()=>{
+
+    const text =
+      document.getElementById('modalInput')
+        .value
+        .trim();
+
+    backdrop.classList.remove('show');
+
+    if(text){
+      sendAnswer(
+        modalCtx.text,
+        text
+      );
+    }
+
+    setTimeout(goNext, 400);
+  });
+
+(function petals(){
+
+  const holder =
+    document.getElementById('petals');
+
+  const n =
+    window.innerWidth < 600 ? 12 : 22;
+
+  for(let i=0;i<n;i++){
+
+    const p =
+      document.createElement('div');
+
+    p.className = 'petal';
+
+    p.style.left =
+      Math.random()*100 + 'vw';
+
+    p.style.setProperty(
+      '--drift',
+      (Math.random()*80-40)+'px'
+    );
+
+    p.style.animationDuration =
+      (10 + Math.random()*10) + 's';
+
+    p.style.animationDelay =
+      (Math.random()*10) + 's';
+
+    p.style.opacity =
+      (0.15 + Math.random()*0.3).toFixed(2);
+
+    holder.appendChild(p);
+  }
+
+})();
+</script>
+
+</body>
+</html>
